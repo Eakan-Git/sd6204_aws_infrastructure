@@ -36,3 +36,9 @@ variable "lab_account_id" {
     error_message = "Set lab_account_id to your 12-digit lab account ID."
   }
 }
+
+variable "webhook_cidrs" {
+  type        = list(string)
+  description = "IPv4 ranges from the GitHub meta API hooks list"
+  default     = []
+}

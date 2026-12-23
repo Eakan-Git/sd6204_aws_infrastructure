@@ -1,7 +1,7 @@
 # sd6204_aws_infrastructure
 
 AWS part of the SD6204 assignment, in `ap-southeast-1`. The app code and the `Jenkinsfile` are in
-[sd6204_msa](../sd6204_msa/README.md).
+[sd6204_msa](https://github.com/Eakan-Git/sd6204_msa).
 
 | Path | What it does |
 |---|---|
@@ -26,16 +26,19 @@ This starts costing money.
 
 ```
 cd terraform
+export TF_VAR_webhook_cidrs=$(gh api meta --jq '[.hooks[] | select(contains(":")|not)]')
 terraform init
 terraform apply -var ssh_cidr=<your public IP>/32
+
+# Run cluster commands on the Jenkins host using its instance role
 aws eks update-kubeconfig --region ap-southeast-1 --name sd6204
 kubectl get nodes
 ```
 
 ## 2. Jenkins: build and deploy to `msa-jenkins`
 
-1. Open the `jenkins_url` output and finish the Jenkins setup with the suggested plugins and the GitHub plugin.
-2. Add a Jenkins username and password credential named `sd6204-github-read` with read access to both private repos. Select it for the Pipeline job: "Pipeline script from SCM", repository `https://github.com/Eakan-Git/sd6204_msa.git`, branch `main`.
+1. Forward port 8080 over SSH to the Jenkins host and open `http://localhost:8080` and finish the Jenkins setup with the suggested plugins and the GitHub plugin.
+2. Create a Pipeline job with the public repository. Choose "Pipeline script from SCM", repository `https://github.com/Eakan-Git/sd6204_msa.git`, branch `main`.
    Tick "GitHub hook trigger for GITScm polling".
 3. In sd6204_msa on GitHub, add a webhook to `http://<jenkins-ip>:8080/github-webhook/`, content type `application/json`.
 4. Run the job once by hand. After that, each push to `main` builds and deploys.

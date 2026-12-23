@@ -53,7 +53,7 @@ module "eks" {
   subnet_ids             = module.vpc.private_subnets
   endpoint_public_access = true
 
-  enable_cluster_creator_admin_permissions = true
+  enable_cluster_creator_admin_permissions = false # Administer through the lab Jenkins role.
 
   addons = {
     vpc-cni            = { before_compute = true }
@@ -148,11 +148,11 @@ resource "aws_security_group" "jenkins" {
     cidr_blocks = [var.ssh_cidr]
   }
   ingress {
-    description = "Jenkins UI + GitHub webhook"
+    description = "GitHub webhook sources only (use an SSH tunnel for the UI)"
     from_port   = 8080
     to_port     = 8080
     protocol    = "tcp"
-    cidr_blocks = ["0.0.0.0/0"]
+    cidr_blocks = var.webhook_cidrs
   }
   egress {
     from_port   = 0
