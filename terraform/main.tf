@@ -8,7 +8,7 @@ terraform {
 
 provider "aws" {
   region              = var.region
-  allowed_account_ids = ["replace-aws-account-id"] # Restrict deployments to the chosen lab account
+  allowed_account_ids = [var.lab_account_id] # Restrict deployments to the chosen lab account
   default_tags { tags = { Project = var.name } }
 }
 

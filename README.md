@@ -18,7 +18,7 @@ AWS part of the SD6204 assignment, in `ap-southeast-1`. The app code and the `Je
 
 - AWS CLI signed in to your account, plus Terraform, kubectl and helm.
 - An SSH key at `~/.ssh/id_ed25519.pub`, or set `ssh_public_key_path`.
-- Replace `replace-aws-account-id` in this repository and the app Jenkinsfile with the same 12-digit lab account ID. Keep the Terraform account restriction in place.
+- Set `TF_VAR_lab_account_id` to the 12-digit AWS lab account ID. Replace `replace-aws-account-id` under `k8s/` with that ID. Jenkins determines the ECR account from its EC2 role.
 
 ## 1. Create the infrastructure
 
@@ -35,7 +35,7 @@ kubectl get nodes
 ## 2. Jenkins: build and deploy to `msa-jenkins`
 
 1. Open the `jenkins_url` output and finish the Jenkins setup with the suggested plugins and the GitHub plugin.
-2. Create a Pipeline job: "Pipeline script from SCM", repository `https://github.com/Eakan-Git/sd6204_msa.git`, branch `main`.
+2. Add a Jenkins username and password credential named `sd6204-github-read` with read access to both private repos. Select it for the Pipeline job: "Pipeline script from SCM", repository `https://github.com/Eakan-Git/sd6204_msa.git`, branch `main`.
    Tick "GitHub hook trigger for GITScm polling".
 3. In sd6204_msa on GitHub, add a webhook to `http://<jenkins-ip>:8080/github-webhook/`, content type `application/json`.
 4. Run the job once by hand. After that, each push to `main` builds and deploys.

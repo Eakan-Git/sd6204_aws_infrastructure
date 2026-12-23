@@ -27,3 +27,12 @@ variable "ssh_cidr" {
   description = "Your public IP as x.x.x.x/32, the only address allowed to SSH into Jenkins"
   type        = string
 }
+
+variable "lab_account_id" {
+  type        = string
+  description = "AWS account approved for the SD6204 lab"
+  validation {
+    condition     = can(regex("^[0-9]{12}$", var.lab_account_id))
+    error_message = "Set lab_account_id to your 12-digit lab account ID."
+  }
+}
