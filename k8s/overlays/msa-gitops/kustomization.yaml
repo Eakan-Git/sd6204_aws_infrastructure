@@ -8,7 +8,7 @@ resources:
 images:
   - name: frontend
     newName: replace-aws-account-id.dkr.ecr.ap-southeast-1.amazonaws.com/frontend
-    newTag: 00c9df559ccf846290f0a3354248ae1f6cfd8bde
+    newTag: 9333606782a48727fd17de40ba37172cdaf57e06
   - name: backend
     newName: replace-aws-account-id.dkr.ecr.ap-southeast-1.amazonaws.com/backend
-    newTag: 00c9df559ccf846290f0a3354248ae1f6cfd8bde
+    newTag: 9333606782a48727fd17de40ba37172cdaf57e06
