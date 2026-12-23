@@ -51,11 +51,11 @@ After step 2, set both `replace-with-build-sha` tags in `k8s/overlays/msa-gitops
 
 ```
 kubectl apply --server-side -k k8s/argocd/install
-kubectl -n argocd create secret generic git-creds --from-literal=username=<github user> --from-literal=password=<github token>
+kubectl -n argocd create secret generic git-creds --from-file=sshPrivateKey=<deploy key file> --from-literal=insecure=false
 kubectl apply -k k8s/argocd/apps
 ```
 
-The token needs read and write access to the contents of this repo only. Never commit it.
+The key is a GitHub deploy key with write access on this repo only (`ssh-keygen -t ed25519`, then add the public half under Settings > Deploy keys). Never commit it.
 
 When Jenkins pushes a new image, Image Updater commits its tag to `k8s/overlays/msa-gitops/kustomization.yaml` and Argo CD
 deploys that commit.
@@ -84,4 +84,4 @@ cd terraform
 terraform destroy -var ssh_cidr=<your public IP>/32
 ```
 
-Then delete the GitHub token and the webhook.
+Then delete the GitHub deploy key and the webhook.

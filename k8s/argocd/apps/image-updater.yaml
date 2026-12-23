@@ -8,8 +8,9 @@ spec:
     updateStrategy: newest-build
     allowTags: regexp:^[0-9a-f]{40}$
   writeBackConfig:
-    method: git:secret:git-creds # GitHub token, created by hand, never committed
+    method: git:secret:git-creds # deploy key for this repo only, created by hand, never committed
     gitConfig:
+      repository: git@github.com:Eakan-Git/sd6204_aws_infrastructure.git # writes over SSH, Argo CD reads over HTTPS
       branch: main
       writeBackTarget: kustomization
   applicationRefs:
