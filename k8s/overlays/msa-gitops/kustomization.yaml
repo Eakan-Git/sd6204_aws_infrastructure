@@ -1,0 +1,14 @@
+# Part 2: Argo CD deploys this. Argo CD Image Updater commits new values of both tags to main
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: msa-gitops
+resources:
+  - namespace.yaml
+  - ../../base
+images:
+  - name: frontend
+    newName: replace-aws-account-id.dkr.ecr.ap-southeast-1.amazonaws.com/frontend
+    newTag: replace-with-build-sha
+  - name: backend
+    newName: replace-aws-account-id.dkr.ecr.ap-southeast-1.amazonaws.com/backend
+    newTag: replace-with-build-sha
